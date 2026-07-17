@@ -29,6 +29,10 @@ has some great-looking designs with a permissive license.
 
 `python pinguin.py filename.brd`
 
+On Windows, you can also drag one or more `.brd` files onto `pinguin.bat`.
+The batch file launches this command directly without a separate TUI and keeps
+the window open long enough to show success or error details.
+
 Output will then go to `filename_out.brd`, where `filename` is taken from the
 input file. File will be overwritten if present.
 
