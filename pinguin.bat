@@ -4,6 +4,10 @@ setlocal EnableExtensions DisableDelayedExpansion
 set "SCRIPT_DIR=%~dp0"
 set "FAILED=0"
 set "PUSHED=0"
+set "FUTURA_FONT="
+
+if exist "%SCRIPT_DIR%Futura Heavy.ttf" set "FUTURA_FONT=%SCRIPT_DIR%Futura Heavy.ttf"
+if not defined FUTURA_FONT if exist "%SCRIPT_DIR%fonts\Futura Heavy.ttf" set "FUTURA_FONT=%SCRIPT_DIR%fonts\Futura Heavy.ttf"
 
 if "%~1"=="" goto :usage
 
@@ -38,10 +42,19 @@ if /I not "%~x1"==".brd" (
 
 echo.
 echo Pinguin: "%~f1"
-if "%PYTHON_MODE%"=="launcher" (
-    py -3 "%SCRIPT_DIR%pinguin.py" "%~f1"
+if defined FUTURA_FONT (
+    echo Font: "%FUTURA_FONT%" for vector, proportional, and fixed text
+    if "%PYTHON_MODE%"=="launcher" (
+        py -3 "%SCRIPT_DIR%pinguin.py" "%~f1" -vfont "%FUTURA_FONT%" -pfont "%FUTURA_FONT%" -ffont "%FUTURA_FONT%"
+    ) else (
+        python "%SCRIPT_DIR%pinguin.py" "%~f1" -vfont "%FUTURA_FONT%" -pfont "%FUTURA_FONT%" -ffont "%FUTURA_FONT%"
+    )
 ) else (
-    python "%SCRIPT_DIR%pinguin.py" "%~f1"
+    if "%PYTHON_MODE%"=="launcher" (
+        py -3 "%SCRIPT_DIR%pinguin.py" "%~f1"
+    ) else (
+        python "%SCRIPT_DIR%pinguin.py" "%~f1"
+    )
 )
 
 if errorlevel 1 (
