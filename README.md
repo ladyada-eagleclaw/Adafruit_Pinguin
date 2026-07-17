@@ -31,7 +31,9 @@ has some great-looking designs with a permissive license.
 
 On Windows, you can also drag one or more `.brd` files onto `pinguin.bat`.
 The batch file launches this command directly without a separate TUI and keeps
-the window open long enough to show success or error details.
+the window open long enough to show success or error details. If
+`Futura Heavy.ttf` is present beside the batch file or in the `fonts` folder,
+the launcher uses it for the vector, proportional, and fixed font options.
 
 Output will then go to `filename_out.brd`, where `filename` is taken from the
 input file. File will be overwritten if present.
